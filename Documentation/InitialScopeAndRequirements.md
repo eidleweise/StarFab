@@ -284,3 +284,29 @@ classDiagram
 * Read logs on the user's computer. Do not send the full log to the back end.
 * Let users review and correct imported blueprint data.
 * Record the source, import time, and game version.
+
+## Local Blueprint Catalog Import
+* Use `Tools/BlueprintExtractor/` to extract blueprint data from a local game install.
+* The script supports Windows, Linux, and macOS.
+* Run the script with Python 3.11 or later.
+* Run `runMe.sh` on Linux or macOS. Run `runMe.bat` on Windows.
+* Each script uses `uv` to create a virtual environment and install `Tools/BlueprintExtractor/requirements.txt`.
+* The script uses `unp4k` from `PATH` when it can find it.
+* Store the `unp4k` version, platform download links, and SHA-256 hashes in `Tools/BlueprintExtractor/unp4k.json`.
+* Run `Tools/BlueprintExtractor/runMe.sh --update_unp4k` on Linux or macOS to update the file from the official GitHub release.
+* Run `Tools/BlueprintExtractor/runMe.bat --update_unp4k` on Windows to update the file.
+* The script checks each downloaded archive against its SHA-256 hash before it runs the tool.
+* The script stores the downloaded tool in `Tools/BlueprintExtractor/.tools/`.
+* Give a different tool path with `--unp4k`. Use `--no-download-unp4k` to disable automatic downloads.
+* The script shows which file it extracts and when parsing starts and ends.
+* It also shows progress messages from `unp4k` when the tool provides them. It does not show a percentage.
+* Give `--log-file "/path/to/extractor.log"` to save detailed progress and tool output.
+* Give the script the path to `Data.p4k` and an output path.
+* The script extracts `Game2.dcb` and the English `global.ini`. Its local parser reads the game database and writes blueprint data as JSON.
+* For dismantle data, the parser skips ingredients in a choice group when the recipe needs only some of its options.
+* The parser stops with an error if it cannot find dismantle settings. It does not report guessed values.
+* Keep the local parser's GPL-3.0-or-later license and `NOTICE` file with the parser.
+* If you host or share this parser as part of StarFab, show credit to ShoGy-HR and a link to the [SC Blueprint Tracker](https://github.com/Shogy-hr/sc-blueprint-tracker) where users can see it.
+* The script does not include `unp4k`. The unp4k project uses the MIT License. Review its license before you share or distribute it.
+* The extractor uses only Python standard libraries. Add third-party requirements to `Tools/BlueprintExtractor/requirements.txt`.
+* Example: `Tools/BlueprintExtractor/runMe.sh --p4k "/path/to/Data.p4k" --output blueprints.json`

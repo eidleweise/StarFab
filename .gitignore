@@ -1,1 +1,14 @@
 .idea/
+.venv/
+Resources/sc-blueprint-tracker-main/
+Tools/BlueprintExtractor/.tools/
+Tools/BlueprintExtractor/.venv/
+Tools/BlueprintExtractor/__pycache__/
+Tools/BlueprintExtractor/blueprints/
+Tools/BlueprintExtractor/logs/
+Tools/BlueprintExtractor/runMeBen.sh
+Tools/BlueprintExtractor/blueprints.json
+Tools/BlueprintExtractor/extractor.log
+Tools/BlueprintExtractor/*.tmp
+__pycache__/
+*.py[cod]
