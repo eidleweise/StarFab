@@ -293,8 +293,9 @@ classDiagram
 * Each script uses `uv` to create a virtual environment and install `Tools/BlueprintExtractor/requirements.txt`.
 * The script uses `unp4k` from `PATH` when it can find it.
 * Store the `unp4k` version, platform download links, and SHA-256 hashes in `Tools/BlueprintExtractor/unp4k.json`.
-* Run `Tools/BlueprintExtractor/runMe.sh --update_unp4k` on Linux or macOS to update the file from the official GitHub release.
-* Run `Tools/BlueprintExtractor/runMe.bat --update_unp4k` on Windows to update the file.
+* When the script must download `unp4k`, it checks the official GitHub release and creates or refreshes `unp4k.json` if the file is missing or out of date.
+* Run `Tools/BlueprintExtractor/runMe.sh --update_unp4k` on Linux or macOS to force-update the file from the official GitHub release.
+* Run `Tools/BlueprintExtractor/runMe.bat --update_unp4k` on Windows to force-update the file.
 * The script checks each downloaded archive against its SHA-256 hash before it runs the tool.
 * The script stores the downloaded tool in `Tools/BlueprintExtractor/.tools/`.
 * Give a different tool path with `--unp4k`. Use `--no-download-unp4k` to disable automatic downloads.
@@ -310,3 +311,14 @@ classDiagram
 * The script does not include `unp4k`. The unp4k project uses the MIT License. Review its license before you share or distribute it.
 * The extractor uses only Python standard libraries. Add third-party requirements to `Tools/BlueprintExtractor/requirements.txt`.
 * Example: `Tools/BlueprintExtractor/runMe.sh --p4k "/path/to/Data.p4k" --output blueprints.json`
+
+## Local Blueprint Ownership Scan
+* Use `Tools/MyBlueprints/` to scan local Star Citizen log files for received blueprint notifications.
+* Run `Tools/MyBlueprints/runMe.sh --game-dir "/path/to/StarCitizen/LIVE"` on Linux or macOS.
+* Run `Tools\MyBlueprints\runMe.bat --game-dir "C:\path\to\StarCitizen\LIVE"` on Windows.
+* The tool reads `Game.log` and `.log` files in `logbackups/`. It does not send log data to a server.
+* Create a catalog with `Tools/BlueprintExtractor/` before you run the scan. The default catalog path is `Tools/BlueprintExtractor/blueprints/blueprints.json`.
+* The tool saves its default report to `Tools/MyBlueprints/output/my_blueprints.json`.
+* The report separates exact catalog matches from names that need review. A suggestion is not a confirmed match.
+* The tool stores log file names and line numbers as evidence. It does not copy full log lines to the report.
+* Use `Tools/MyBlueprints/runMeBen.sh` to scan the local game folder on Ben's Linux system.

@@ -11,6 +11,7 @@ from unittest.mock import patch
 
 from Tools.BlueprintExtractor.extract_blueprints import (
     download_unp4k,
+    ensure_current_unp4k_manifest,
     extract_blueprints,
     find_extracted_file,
     find_unp4k,
@@ -332,6 +333,20 @@ class ExtractBlueprintsTests(unittest.TestCase):
                     return_value="x86_64",
                 ),
                 patch(
+                    "Tools.BlueprintExtractor.extract_blueprints.fetch_unp4k_manifest",
+                    return_value={
+                        "version": "v5.0.5",
+                        "release_url": "https://github.com/dolkensp/unp4k/releases/tag/v5.0.5",
+                        "assets": {
+                            "Linux-x64": {
+                                "name": "unp4k-linux-x64-v5.0.5.zip",
+                                "url": "https://github.com/dolkensp/unp4k/releases/download/v5.0.5/test.zip",
+                                "sha256": archive_hash,
+                            }
+                        },
+                    },
+                ),
+                patch(
                     "Tools.BlueprintExtractor.extract_blueprints.urllib.request.urlopen",
                     return_value=io.BytesIO(archive_data),
                 ),
@@ -340,6 +355,52 @@ class ExtractBlueprintsTests(unittest.TestCase):
 
             self.assertEqual(expected_path.read_bytes(), executable_data)
             self.assertTrue(expected_path.stat().st_mode & 0o111)
+
+    def test_auto_generates_missing_unp4k_manifest(self):
+        manifest = {
+            "version": "v6.2.1",
+            "release_url": "https://github.com/dolkensp/unp4k/releases/tag/v6.2.1",
+            "assets": {
+                "Linux-x64": {
+                    "name": "unp4k-linux-x64-v6.2.1.zip",
+                    "url": "https://github.com/dolkensp/unp4k/releases/download/v6.2.1/test.zip",
+                    "sha256": "a" * 64,
+                }
+            },
+        }
+        with tempfile.TemporaryDirectory() as temp_dir:
+            path = Path(temp_dir) / "missing" / "unp4k.json"
+            with patch(
+                "Tools.BlueprintExtractor.extract_blueprints.fetch_unp4k_manifest",
+                return_value=manifest,
+            ):
+                self.assertEqual(ensure_current_unp4k_manifest(path), manifest)
+
+            self.assertEqual(json.loads(path.read_text(encoding="utf-8")), manifest)
+
+    def test_auto_refreshes_outdated_unp4k_manifest(self):
+        latest_manifest = {
+            "version": "v6.2.1",
+            "release_url": "https://github.com/dolkensp/unp4k/releases/tag/v6.2.1",
+            "assets": {},
+        }
+        with tempfile.TemporaryDirectory() as temp_dir:
+            path = Path(temp_dir) / "unp4k.json"
+            path.write_text(
+                json.dumps({"version": "v5.0.5", "assets": {}}),
+                encoding="utf-8",
+            )
+            with patch(
+                "Tools.BlueprintExtractor.extract_blueprints.fetch_unp4k_manifest",
+                return_value=latest_manifest,
+            ):
+                self.assertEqual(
+                    ensure_current_unp4k_manifest(path), latest_manifest
+                )
+
+            self.assertEqual(
+                json.loads(path.read_text(encoding="utf-8")), latest_manifest
+            )
 
     def test_update_flag_data_writes_supported_release_details(self):
         release = {

@@ -66,9 +66,8 @@ def find_unp4k(requested: str | None) -> str:
     )
 
 
-def update_unp4k_manifest(manifest_path: Path | None = None) -> str:
-    """Fetch the latest official release and save its URLs and SHA-256 hashes."""
-    manifest_path = manifest_path or UNP4K_MANIFEST_PATH
+def fetch_unp4k_manifest() -> dict:
+    """Fetch and validate the latest official release details."""
     request = urllib.request.Request(
         UNP4K_RELEASE_API,
         headers={
@@ -114,11 +113,15 @@ def update_unp4k_manifest(manifest_path: Path | None = None) -> str:
     if not assets:
         raise RuntimeError("The GitHub release has no supported unp4k archives")
 
-    manifest = {
+    return {
         "version": version,
         "release_url": f"https://github.com/dolkensp/unp4k/releases/tag/{version}",
         "assets": assets,
     }
+
+
+def save_unp4k_manifest(manifest: dict, manifest_path: Path) -> None:
+    """Write release details atomically."""
     manifest_path.parent.mkdir(parents=True, exist_ok=True)
     temporary_path = manifest_path.with_name(f".{manifest_path.name}.tmp")
     try:
@@ -128,6 +131,43 @@ def update_unp4k_manifest(manifest_path: Path | None = None) -> str:
         temporary_path.replace(manifest_path)
     finally:
         temporary_path.unlink(missing_ok=True)
+
+
+def update_unp4k_manifest(manifest_path: Path | None = None) -> str:
+    """Fetch the latest official release and save its URLs and SHA-256 hashes."""
+    manifest_path = manifest_path or UNP4K_MANIFEST_PATH
+    manifest = fetch_unp4k_manifest()
+    save_unp4k_manifest(manifest, manifest_path)
+    return manifest["version"]
+
+
+def ensure_current_unp4k_manifest(manifest_path: Path | None = None) -> dict:
+    """Create or refresh the manifest when it is missing, invalid, or outdated."""
+    manifest_path = manifest_path or UNP4K_MANIFEST_PATH
+    current_manifest = None
+    try:
+        current_manifest = load_unp4k_manifest(manifest_path)
+    except (OSError, ValueError) as error:
+        LOGGER.info("Will generate unp4k release details: %s", error)
+
+    latest_manifest = fetch_unp4k_manifest()
+    if current_manifest == latest_manifest:
+        return current_manifest
+
+    save_unp4k_manifest(latest_manifest, manifest_path)
+    if current_manifest:
+        LOGGER.info(
+            "Updated unp4k release details from %s to %s",
+            current_manifest["version"],
+            latest_manifest["version"],
+        )
+    else:
+        LOGGER.info(
+            "Generated unp4k release details for %s in %s",
+            latest_manifest["version"],
+            manifest_path,
+        )
+    return latest_manifest
     return version
 
 
@@ -159,7 +199,7 @@ def download_unp4k() -> str:
     else:
         raise RuntimeError(f"No unp4k release is available for {system} {machine}")
 
-    manifest = load_unp4k_manifest()
+    manifest = ensure_current_unp4k_manifest()
     release = manifest["assets"].get(f"{system}-{architecture}")
     if release is None:
         raise RuntimeError(f"No unp4k release is available for {system} {architecture}")
@@ -389,7 +429,7 @@ def main() -> int:
         "--update_unp4k",
         "--update-unp4k",
         action="store_true",
-        help="Update the local unp4k version, URLs, and hashes from GitHub",
+        help="Force-update unp4k release details from GitHub",
     )
     cli.add_argument("--unp4k", help="Path or command name for the unp4k tool")
     cli.add_argument(

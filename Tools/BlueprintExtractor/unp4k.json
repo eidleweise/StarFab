@@ -1,0 +1,41 @@
+{
+  "version": "v5.0.5",
+  "release_url": "https://github.com/dolkensp/unp4k/releases/tag/v5.0.5",
+  "assets": {
+    "Linux-arm64": {
+      "name": "unp4k-linux-arm64-v5.0.5.zip",
+      "url": "https://github.com/dolkensp/unp4k/releases/download/v5.0.5/unp4k-linux-arm64-v5.0.5.zip",
+      "sha256": "bf3fa3a9f55752253477ddb50a4fd8a9de4ccee2e322c23d41be008fa005d4bd"
+    },
+    "Linux-x64": {
+      "name": "unp4k-linux-x64-v5.0.5.zip",
+      "url": "https://github.com/dolkensp/unp4k/releases/download/v5.0.5/unp4k-linux-x64-v5.0.5.zip",
+      "sha256": "6bc3ec0a58d3ba6b1379878f38626ca0363d71360bc716de527a9f71ea977a4a"
+    },
+    "Darwin-arm64": {
+      "name": "unp4k-osx-arm64-v5.0.5.zip",
+      "url": "https://github.com/dolkensp/unp4k/releases/download/v5.0.5/unp4k-osx-arm64-v5.0.5.zip",
+      "sha256": "b6d48094dfc4424337d73d9eb1439fefcfd142e507027a0e76c3fe2b3f391bc6"
+    },
+    "Darwin-x64": {
+      "name": "unp4k-osx-x64-v5.0.5.zip",
+      "url": "https://github.com/dolkensp/unp4k/releases/download/v5.0.5/unp4k-osx-x64-v5.0.5.zip",
+      "sha256": "14aaf0d1ad8a5c494492c2bd1dc3e7e67ea19928fe4c7a2af4ce1e892f9ce877"
+    },
+    "Windows-arm64": {
+      "name": "unp4k-win-arm64-v5.0.5.zip",
+      "url": "https://github.com/dolkensp/unp4k/releases/download/v5.0.5/unp4k-win-arm64-v5.0.5.zip",
+      "sha256": "cf42a96e7e922edab39eb8de9d89cc75418e22d62f7c226debf68cbb29efd5f3"
+    },
+    "Windows-x64": {
+      "name": "unp4k-win-x64-v5.0.5.zip",
+      "url": "https://github.com/dolkensp/unp4k/releases/download/v5.0.5/unp4k-win-x64-v5.0.5.zip",
+      "sha256": "7419f26c41309e18e12bb54a63a046b53a91487ec343a7ff2ad0ce0f4750b398"
+    },
+    "Windows-x86": {
+      "name": "unp4k-win-x86-v5.0.5.zip",
+      "url": "https://github.com/dolkensp/unp4k/releases/download/v5.0.5/unp4k-win-x86-v5.0.5.zip",
+      "sha256": "24d3ef194dc62a47f5b1934aeaeb023f614fa47c34d14a45d5134db4a31c696a"
+    }
+  }
+}

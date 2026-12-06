@@ -10,5 +10,9 @@ Tools/BlueprintExtractor/runMeBen.sh
 Tools/BlueprintExtractor/blueprints.json
 Tools/BlueprintExtractor/extractor.log
 Tools/BlueprintExtractor/*.tmp
+Tools/MyBlueprints/.venv/
+Tools/MyBlueprints/__pycache__/
+Tools/MyBlueprints/runMeBen.sh
+Tools/MyBlueprints/output/
 __pycache__/
 *.py[cod]
