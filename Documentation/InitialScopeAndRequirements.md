@@ -318,7 +318,13 @@ classDiagram
 * Run `Tools\MyBlueprints\runMe.bat --game-dir "C:\path\to\StarCitizen\LIVE"` on Windows.
 * The tool reads `Game.log` and `.log` files in `logbackups/`. It does not send log data to a server.
 * Create a catalog with `Tools/BlueprintExtractor/` before you run the scan. The default catalog path is `Tools/BlueprintExtractor/blueprints/blueprints.json`.
-* The tool saves its default report to `Tools/MyBlueprints/output/my_blueprints.json`.
-* The report separates exact catalog matches from names that need review. A suggestion is not a confirmed match.
+* If StarStrings is installed, the tool reads its `data/Localization/english/global.ini` file. It can read another file given with `--star-strings`.
+* The tool finds accepted contracts with StarStrings `[BP]` markers. It reads possible blueprint names from matching contract descriptions.
+* The default report is `Tools/MyBlueprints/output/my_blueprints.json`.
+* Use `--format md` to write a Markdown report to `Tools/MyBlueprints/output/my_blueprints.md`.
+* Use `--output-dir` to select another report folder. Use `--output` to select an exact report file path.
+* The report separates received blueprints from possible contract rewards. A contract marker or possible reward does not confirm blueprint ownership.
+* Treat `[BP]*` titles with care. StarStrings uses this marker for shared contract titles.
+* The report separates exact catalog matches from received names that need review. A suggestion is not a confirmed match.
 * The tool stores log file names and line numbers as evidence. It does not copy full log lines to the report.
 * Use `Tools/MyBlueprints/runMeBen.sh` to scan the local game folder on Ben's Linux system.
